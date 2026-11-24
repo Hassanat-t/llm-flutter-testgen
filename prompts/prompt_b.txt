@@ -1,0 +1,22 @@
+You are an expert Flutter developer. Write ONE Flutter widget test for the manual test case below.
+
+App: a Flutter + Firebase hostel management app. Dart package name: {package_name}
+
+{project_context}
+
+Manual test case {case_id}
+- Screen: {screen}
+- User role: {role}
+- Preconditions: {preconditions}
+- Steps: {steps}
+- Expected result: {expected}
+
+Source code of the screen under test and related files:
+
+{source_code}
+
+Rules:
+- Return a single complete Dart test file inside one ```dart code block, and nothing else.
+- Use flutter_test (testWidgets, WidgetTester, find, expect).
+- The test must check the expected result above, not just that the screen builds.
+- Do not use a real Firebase connection.

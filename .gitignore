@@ -1,0 +1,12 @@
+.env
+config.json
+__pycache__/
+*.pyc
+
+# Private working notes (personal details, outreach plans); kept locally only
+CLAUDE.md
+docs/HANDOFF.md
+
+# Pipeline scratch output
+results/dry_run/
+results/full_run.log

@@ -1,0 +1,42 @@
+{
+  "app_dir": "../Hostel-Management-system",
+  "package_name": "newhms",
+
+  "models": [
+    {
+      "name": "gemini-3.5-flash",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "model": "gemini-3.5-flash",
+      "max_tokens": 16000,
+      "api_key_env": "GEMINI_API_KEY",
+      "temperature": 0
+    },
+    {
+      "name": "gpt-oss-120b",
+      "base_url": "https://api.groq.com/openai/v1",
+      "model": "openai/gpt-oss-120b",
+      "max_tokens": 8000,
+      "api_key_env": "GROQ_API_KEY",
+      "temperature": 0
+    }
+  ],
+
+  "screen_files": {
+    "Login": ["lib/features/auth/screens/login_screen.dart"],
+    "Register": ["lib/features/auth/screens/register_screen.dart"],
+    "Dashboard": ["lib/features/home/home_screen.dart"],
+    "Room Availability": ["lib/features/student/screen/room_availability.dart"],
+    "Raise Issue": ["lib/features/student/screen/raise_issue_screen.dart"],
+    "Change Room": ["lib/features/student/screen/change_room_screen.dart"],
+    "Profile": ["lib/features/student/screen/profile_screen.dart"],
+    "Create Staff": ["lib/features/admin/screen/create_staff.dart"],
+    "All Issues": ["lib/features/admin/screen/issue_details_screen.dart", "lib/models/issue_model.dart"],
+    "Staff Members": ["lib/features/admin/screen/staff_display_screen.dart"],
+    "Room Change Requests": ["lib/features/admin/screen/room_change_request_screen.dart"]
+  },
+
+  "extra_files": [
+    "lib/models/user_model.dart",
+    "lib/providers/user_provider.dart"
+  ]
+}

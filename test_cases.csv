@@ -1,0 +1,61 @@
+id,screen,role,preconditions,steps,expected_result,category
+TC01,Login,Any,User is logged out,"Leave Email and Password empty, tap Login","""Email is required"" is shown under the Email field and a password-required error is shown under the Password field",validation
+TC02,Login,Any,User is logged out,"Enter a valid email, leave Password empty, tap Login","""Password is required"" is shown under the Password field",validation
+TC03,Login,Any,User is logged out,"Leave Email empty, enter a password, tap Login","""Email is required"" is shown and no login is attempted",validation
+TC04,Login,Student,A student account exists,"Enter the student's correct email and password, tap Login","User is taken to the Dashboard",navigation
+TC05,Login,Any,User is logged out,"Enter a registered email and a wrong password, tap Login","An error message is shown and the user stays on the Login screen",error-handling
+TC06,Login,Any,Auth account exists but has no document in the users collection,"Enter that account's email and password, tap Login","""User record not found in Firestore"" is shown and the user stays on the Login screen",error-handling
+TC07,Login,Any,User is logged out,Open the Login screen,"Title ""Login to your account"", Email and Password fields, and a Login button are shown",display
+TC08,Login,Any,User is logged out,Type a password into the Password field,The password text is hidden (obscured),display
+TC09,Login,Any,User is logged out,Tap the Register link,"User is taken to the Register screen showing ""Register your account""",navigation
+TC10,Register,Any,User is logged out,Open the Register screen,"Title ""Register your account"" and fields Username, First Name, Last Name, Email, Password, Phone Number, a block selector and a room selector are shown",display
+TC11,Register,Any,User is logged out,"Leave all fields empty, tap Register","Required errors are shown for Username, First Name, Last Name, Email, Password and Phone Number",validation
+TC12,Register,Any,User is logged out,"Fill every field except Username, select block and room, tap Register","""Username is required"" is shown",validation
+TC13,Register,Any,User is logged out,"Fill every field except First Name, select block and room, tap Register","""First Name is required"" is shown",validation
+TC14,Register,Any,User is logged out,"Fill every field except Last Name, select block and room, tap Register","""Last Name is required"" is shown",validation
+TC15,Register,Any,User is logged out,"Fill every field except Email, select block and room, tap Register","""Email is required"" is shown",validation
+TC16,Register,Any,User is logged out,"Fill every field except Password, select block and room, tap Register","""Password is required"" is shown",validation
+TC17,Register,Any,User is logged out,"Fill every field except Phone Number, select block and room, tap Register","""Phone Number is required"" is shown",validation
+TC18,Register,Any,User is logged out,"Fill all text fields, do not select a block or room, tap Register","""Please select both block and room"" is shown",validation
+TC19,Register,Any,User is logged out,Select block Bowlsant1 and open the room selector,"Room options B1-01 to B1-33 (33 rooms) are listed",display
+TC20,Register,Any,User is logged out,Select block Bowlsant2 and open the room selector,"Room options B2-01 to B2-30 (30 rooms) are listed",display
+TC21,Register,Any,User is logged out,"Select Bowlsant1 and room B1-05, then change the block to Bowlsant2","The room selector now lists B2 rooms only",display
+TC22,Register,Any,Email is not yet registered,"Fill all fields with valid data, select Bowlsant1 and B1-01, tap Register","""Registration successful!"" is shown, the user is taken to the Dashboard, and a document is created in the users collection",data
+TC23,Register,Any,Email is already registered,"Fill all fields using the already-registered email, select block and room, tap Register","""Registration failed"" (or an error message) is shown and the user stays on the Register screen",error-handling
+TC24,Dashboard,Student,Student is logged in,Open the Dashboard,"Title ""Dashboard"" and the student's first name, Room No. and Block No. are shown",display
+TC25,Dashboard,Student,Student is logged in,Tap Room Availability,"User is taken to the ""Room Availabilities"" screen",access-control
+TC26,Dashboard,Student,Student is logged in,Tap All Issues,"""You do not have access to this feature"" is shown and the screen does not change",access-control
+TC27,Dashboard,Student,Student is logged in,Tap Staff Members,"""You do not have access to this feature"" is shown",access-control
+TC28,Dashboard,Student,Student is logged in,Tap Create Staff,"""You do not have access to this feature"" is shown",access-control
+TC29,Dashboard,Admin,Admin is logged in,Tap Create Staff,User is taken to the Create Staff screen,access-control
+TC30,Dashboard,Staff,Staff member is logged in,Tap All Issues,User is taken to the issues screen,access-control
+TC31,Dashboard,Staff,Staff member is logged in,Tap Create Staff,"""You do not have access to this feature"" is shown",access-control
+TC32,Dashboard,Any,User is logged in,Tap the profile icon in the app bar,User is taken to the Profile screen,navigation
+TC33,Dashboard,Student,Student is logged in,Tap Hostel Fee,The Hostel Fee screen opens and shows the student's fee details,display
+TC34,Room Availability,Student,Student is logged in,Open Room Availability,"Each room card shows Room no., Capacity, Current Capacity and Type",display
+TC35,Room Availability,Student,Room 101 has capacity 2 and current capacity 1,Open Room Availability,"Room 101 shows status ""Available""",display
+TC36,Room Availability,Student,Room 102 has capacity 3 and current capacity 3,Open Room Availability,"Room 102 shows status ""Unavailable""",display
+TC37,Room Availability,Student,Student is logged in,Open Room Availability,"App bar title is ""Room Availabilities""",display
+TC38,Raise Issue,Student,Student is logged in,Open Raise Issue,"Fields Room Number, Block Number, Your Email ID, Phone Number, ""Issue you are facing?"", Comment and a Submit button are shown",display
+TC39,Raise Issue,Student,Student is logged in,"Fill all fields except Comment, tap Submit","""Comment is required"" is shown",validation
+TC40,Raise Issue,Student,Student is logged in,"Clear Room Number, fill the rest, tap Submit","""Room Number is required"" is shown",validation
+TC41,Raise Issue,Student,Student is logged in,"Clear Block Number, fill the rest, tap Submit","""Block is required"" is shown",validation
+TC42,Raise Issue,Student,Student is logged in,"Fill all fields with valid data, tap Submit","""Issue submitted successfully!"" is shown and a document is added to the issues collection",data
+TC43,Raise Issue,Student,User data has not loaded into the provider,"Fill all fields, tap Submit","""User data not loaded."" is shown and no issue is submitted",error-handling
+TC44,Raise Issue,Student,Firestore write fails,"Fill all fields, tap Submit","""Failed to submit issue."" is shown",error-handling
+TC45,Change Room,Student,Student in Block B room 201 is logged in,Open Change Room,The current block and room shown are the student's own (Block B / Room 201),display
+TC46,Change Room,Student,Student is logged in,"Select block A and open the room selector, then select block B and open it again","Block A lists rooms 101, 102, 103; Block B lists rooms 201, 202, 203",display
+TC47,Change Room,Student,Student is logged in,"Leave block, room and reason empty, tap submit","A validation error is shown and no request is sent",validation
+TC48,Profile,Student,Student is logged in,Open Profile,"The student's full name, ""Room No - <room>"" and ""Block No - <block>"" are shown",display
+TC49,Profile,Student,Student is logged in,Open Profile,"Username, First Name, Last Name and Phone Number fields are pre-filled with the student's current data",display
+TC50,Profile,Student,Student is logged in,"Change Phone Number, tap Update Profile","""Profile updated successfully!"" is shown and the new phone number is saved",data
+TC51,Create Staff,Student,Student opens the Create Staff screen directly,Open Create Staff,"""Access Denied: Admins Only"" is shown",access-control
+TC52,Create Staff,Admin,Admin is logged in,"Leave all fields empty, tap Create Staff","Required errors are shown, including ""Job Role is required""",validation
+TC53,Create Staff,Admin,Admin is logged in,"Enter ""abc"" as Email, fill the other fields, tap Create Staff","""Invalid email address"" is shown",validation
+TC54,Create Staff,Admin,Admin is logged in,"Fill all fields with valid data, tap Create Staff","""Staff account created successfully"" is shown",data
+TC55,All Issues,Staff,No issues exist in the issues collection,Open All Issues,"""No issues found."" is shown",display
+TC56,All Issues,Staff,One open issue exists,"Open All Issues, tap Resolve on the issue","""Issue marked as resolved"" is shown",data
+TC57,Staff Members,Admin,No staff accounts exist,Open Staff Members,"""No staff found."" is shown",display
+TC58,Staff Members,Admin,A staff member with email jane@hostel.com exists,Open Staff Members,"The staff card shows that staff member's own email (jane@hostel.com)",display
+TC59,Room Change Requests,Staff,No change requests exist,Open Change Requests,"""No change room requests found"" is shown",display
+TC60,Room Change Requests,Staff,One pending request exists,Tap Approve on the request,The request's status is saved as approved in the database,data
