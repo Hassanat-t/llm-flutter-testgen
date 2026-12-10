@@ -1,0 +1,5 @@
+model,prompt,runs,compiled,passed,failed,compile err,correct,weak,wrong,unlabelled
+gemini-3.5-flash,A,10,100%,70%,30%,0%,0,0,0,7
+gemini-3.5-flash,B,7,100%,100%,0%,0%,0,0,0,7
+gpt-oss-120b,A,41,37%,20%,17%,63%,0,0,0,8
+gpt-oss-120b,B,31,71%,45%,26%,29%,0,0,0,14

@@ -1,0 +1,107 @@
+case_id,model,variant,test_file,label,note,proposed_label,proposed_reason
+TC01,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc01_test.dart,correct,"Accepts the app's typo 'Passwordid required'; the case does not specify wording, so labelled against the case as written (same rule as gpt-oss TC01 B).",correct,"Checks both errors after tapping Login with empty fields. Asserts the app's real password message 'Passwordid required' (typo). The case only says 'a password-required error', so by the TC01 rule this matches it; it would not flag the typo (same as gpt-oss TC01 B)."
+TC01,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc01_test.dart,correct,"Accepts the app's typo 'Passwordid required'; the case does not specify wording, so labelled against the case as written. Example of the model copying a bug from the source.",correct,"Checks both errors after tapping Login with empty fields. Asserts the app's real password message 'Passwordid required' (typo). The case only says 'a password-required error', so this matches it; note it would not flag the typo."
+TC02,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc02_test.dart,weak,,weak,"Case expects 'Password is required'. The test only checks textContaining('required'), which the buggy 'Passwordid required' also matches, so it neither checks the expected text nor flags the typo (Gemini TC02 A asserted the right text and failed on the bug)."
+TC02,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc02_test.dart,wrong,,wrong,"Case expects 'Password is required'; the test asserts the buggy text 'Passwordid required' copied from the source, so it encodes the known bug as correct behaviour."
+TC03,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc03_test.dart,weak,,weak,"Checks 'Email is required' but not the second half of the case, 'no login is attempted' (e.g. currentUser stays null). TC03 B checks both."
+TC03,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc03_test.dart,correct,,correct,Checks 'Email is required' and that no login happened (auth.currentUser is null).
+TC04,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc04_test.dart,correct,,correct,"Correct credentials: checks the provider now holds the student (uid, role) and LoginScreen is gone. On success the app's Login screen sets the user and pops (AuthGate then shows the Dashboard), so this is the observable result for this screen; it does not find HomeScreen itself."
+TC05,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc05_test.dart,correct,,correct,"Makes sign-in throw 'wrong-password', checks an error is shown (SnackBar or the 'Wrong password' text) and that Login is still shown. The case does not fix the message text."
+TC05,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc05_test.dart,correct,,correct,"Makes sign-in throw, checks the error text 'Wrong password' (the app shows e.message) and that Login is still shown."
+TC06,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc06_test.dart,correct,,correct,Auth account with no users document; checks 'User record not found in Firestore' and that LoginScreen is still shown.
+TC06,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc06_test.dart,correct,,correct,Auth account with no users document; checks 'User record not found in Firestore' and that LoginScreen is still shown.
+TC06,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc06_test.dart,correct,,correct,"Signs in with a mock auth user that has no users document, checks 'User record not found in Firestore' and that the Login button is still shown (stays on Login)."
+TC07,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc07_test.dart,correct,,correct,"Checks the title text and the email, password and login widgets by key."
+TC07,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc07_test.dart,correct,,correct,"Checks the title text and the email, password and login widgets by key."
+TC07,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc07_test.dart,correct,,correct,"Checks the title text and the email, password and login widgets by key."
+TC07,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc07_test.dart,correct,,correct,"Same checks as TC07 A: title, both fields and the Login button."
+TC08,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc08_test.dart,correct,,correct,Types a password and checks the field's EditableText has obscureText = true.
+TC08,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc08_test.dart,correct,,correct,Types a password and checks the TextField has obscureText = true.
+TC09,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc09_test.dart,correct,,correct,"Taps the Register link, checks RegisterScreen and 'Register your account'."
+TC09,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc09_test.dart,correct,,correct,"Taps 'Register', checks 'Register your account'."
+TC09,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc09_test.dart,correct,,correct,Taps the Register link and checks 'Register your account' appears.
+TC09,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc09_test.dart,correct,,correct,"Taps Register, checks RegisterScreen is shown and 'Register your account' is visible."
+TC10,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc10_test.dart,correct,,correct,Checks the title and all six text fields plus the block and room selectors by key.
+TC10,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc10_test.dart,correct,,correct,Checks the title and all six text fields plus the block and room selectors by key.
+TC10,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc10_test.dart,correct,,correct,Checks the title and all six text fields plus the block and room selectors by key.
+TC10,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc10_test.dart,correct,,correct,"Same as TC10 A (title, six fields, block and room selectors)."
+TC13,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc13_test.dart,correct,,correct,"Fills every field except First Name, selects block and room, taps Register, checks 'First Name is required'."
+TC14,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc14_test.dart,correct,,correct,"Fills every field except Last Name, selects Bowlsant1/B1-05, taps Register, checks 'Last Name is required'."
+TC15,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc15_test.dart,correct,,correct,"Fills every field except Email, selects block and room, taps Register, checks 'Email is required'."
+TC15,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc15_test.dart,correct,,correct,"Same steps as TC15 A, checks 'Email is required'."
+TC13,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc13_test.dart,correct,,correct,"Fills the other fields, selects block and room, taps Register, checks 'First Name is required'. (Dropdown selection is wrapped in try/if, so a failed selection would be skipped silently; the check itself is precise.)"
+TC18,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc18_test.dart,correct,,correct,"Fills all text fields without block/room, taps Register, checks 'Please select both block and room'."
+TC22,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc22_test.dart,correct,,correct,"Full registration: checks 'Registration successful!', HomeScreen shown, and the users document with all field values."
+TC26,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc26_test.dart,correct,,correct,Student taps All Issues; checks 'You do not have access to this feature' and that the Dashboard is still shown.
+TC37,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc37_test.dart,correct,,correct,Opens Room Availability as a student and checks the title 'Room Availabilities'.
+TC40,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc40_test.dart,correct,,correct,Checks 'B1-05' is shown and is not inside a TextFormField (read-only).
+TC43,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc43_test.dart,correct,,correct,"No user in the provider: fills the form, submits, checks 'User data not loaded.' and that the issues collection stays empty."
+TC54,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc54_test.dart,correct,,,
+TC55,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc55_test.dart,correct,,correct,Staff opens All Issues with an empty issues collection; checks 'No issues found.'
+TC56,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc56_test.dart,correct,,correct,"Seeds one issue, checks it is listed, taps Resolve, checks 'Issue marked as resolved'."
+TC57,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc57_test.dart,correct,,correct,Admin opens Staff Members with no staff users; checks 'No staff found.'
+TC57,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc57_test.dart,correct,,correct,"Same as TC57 A, seeding the admin manually; checks 'No staff found.'"
+TC59,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc59_test.dart,wrong,,wrong,"Does not test the app's screen: the test defines its own copy (TestRoomChangeRequestScreen) that always returns an empty list, then checks that copy. It would pass even if the real screen were broken."
+TC11,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc11_test.dart,correct,,correct,"Submits the empty form, checks all six required messages."
+TC12,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc12_test.dart,correct,,correct,"Fills the other fields, selects block and room, taps Register, checks 'Username is required'. (Dropdown selection is wrapped in try/if, so a failed selection would be skipped silently; the check itself is precise.)"
+TC12,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc12_test.dart,correct,,correct,"Fills the other fields, selects block and room, taps Register, checks 'Username is required'."
+TC13,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc13_test.dart,correct,,correct,"Fills the other fields, selects block and room, taps Register, checks 'First Name is required'."
+TC14,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc14_test.dart,correct,,correct,"Fills the other fields, selects block and room, taps Register, checks 'Last Name is required'. (Dropdown selection is wrapped in try/if, so a failed selection would be skipped silently; the check itself is precise.)"
+TC14,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc14_test.dart,correct,,correct,"Fills the other fields, selects block and room, taps Register, checks 'Last Name is required'."
+TC15,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc15_test.dart,correct,,correct,"Fills the other fields, selects block and room, taps Register, checks 'Email is required'."
+TC16,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc16_test.dart,correct,,correct,"Fills the other fields, selects block and room, taps Register, checks 'Password is required'. (Dropdown selection is wrapped in try/if, so a failed selection would be skipped silently; the check itself is precise.)"
+TC16,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc16_test.dart,correct,,correct,"Fills the other fields, selects block and room, taps Register, checks 'Password is required'."
+TC17,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc17_test.dart,correct,,correct,"Fills the other fields, selects block and room, taps Register, checks 'Phone Number is required'. (Dropdown selection is wrapped in try/if, so a failed selection would be skipped silently; the check itself is precise.)"
+TC17,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc17_test.dart,correct,,correct,"Fills the other fields, selects block and room, taps Register, checks 'Phone Number is required'."
+TC18,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc18_test.dart,correct,,correct,"Fills all text fields without block/room, taps Register, checks 'Please select both block and room'."
+TC18,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc18_test.dart,correct,,correct,"Fills all text fields without block/room, taps Register, checks 'Please select both block and room'."
+TC19,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc19_test.dart,correct,,correct,"Selects Bowlsant1 and checks the room dropdown has exactly 33 items, first B1-01 and last B1-33."
+TC20,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc20_test.dart,correct,,correct,"Selects Bowlsant2 and checks every room B2-01 to B2-30 exists (skipOffstage: false). Does not check there is no B2-31, and the texts may be found in the button's hidden item stack rather than the open menu, but a wrong room list would fail it."
+TC20,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc20_test.dart,correct,,correct,"Selects Bowlsant2, checks B2-01 and scrolls the menu to find B2-30. Does not check the count is exactly 30."
+TC21,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc21_test.dart,correct,,correct,"Selects Bowlsant1/B1-05, switches to Bowlsant2, checks B2 rooms are listed and B1-05 is gone."
+TC21,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc21_test.dart,correct,,correct,"Selects Bowlsant1/B1-05, switches to Bowlsant2, checks B2-01 and B2-05 are listed and B1-05 is gone."
+TC22,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc22_test.dart,correct,,correct,"Full registration: checks 'Registration successful!', HomeScreen shown, and that a users document exists (does not check its fields; TC22 B does)."
+TC22,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc22_test.dart,correct,,correct,"Full registration: checks 'Registration successful!', HomeScreen, and the users document's username, email, block, room and role."
+TC23,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc23_test.dart,weak,,weak,"Checks it stays on Register, but the error check is vacuous: textContaining(RegExp('failed|error|already|use')) also matches the 'Username' label, so it passes even with no error message."
+TC23,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc23_test.dart,correct,,correct,"Makes account creation throw, checks 'Registration failed' is shown and RegisterScreen stays."
+TC24,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc24_test.dart,correct,,correct,"Checks 'Dashboard', the student's first name, room and block are shown."
+TC25,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc25_test.dart,correct,,correct,"Taps 'Room\nAvailability', checks RoomAvailabilityScreen is shown."
+TC26,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc26_test.dart,correct,,correct,"Student taps All Issues; checks 'You do not have access to this feature', HomeScreen still shown and IssueScreen not opened."
+TC27,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc27_test.dart,correct,,correct,Student taps Staff Members; checks 'You do not have access to this feature'.
+TC28,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc28_test.dart,correct,,correct,Student taps Create Staff; checks 'You do not have access to this feature'.
+TC29,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc29_test.dart,correct,,correct,Admin taps Create Staff; checks CreateStaff screen is shown.
+TC30,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc30_test.dart,correct,,correct,Staff taps All Issues; checks IssueScreen is shown.
+TC31,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc31_test.dart,correct,,correct,Staff taps Create Staff; checks 'You do not have access to this feature'.
+TC33,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc33_test.dart,weak,,weak,"Checks only that the HostelFee screen opens, not the second half of the case ('shows the student's fee details'). The screen is empty (known bug), so a full test would have failed and exposed it."
+TC34,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc34_test.dart,correct,,correct,"Checks Room no., Capacity, Current Capacity and Type for both room cards."
+TC35,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc35_test.dart,weak,,weak,"The screen shows two hardcoded rooms (101 Available, 102 Unavailable); the seeded Firestore room is ignored. textContaining('Available') also matches 'Unavailable', and nothing ties the status to room 101, so swapped statuses would still pass."
+TC35,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc35_test.dart,weak,,weak,"Checks room 101's texts and that exactly one 'Available' exists, but not that it belongs to room 101; if the two rooms' statuses were swapped there would still be one 'Available' and it would pass."
+TC36,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc36_test.dart,weak,,weak,"Checks '102' and 'Unavailable' appear somewhere, but not that the status belongs to room 102; if the two rooms' statuses were swapped it would still pass."
+TC36,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc36_test.dart,weak,,weak,"Checks 'Room no. - 102' and one 'Unavailable', but not that the status belongs to room 102; swapped statuses would still pass."
+TC37,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc37_test.dart,correct,,correct,Checks the title 'Room Availabilities'.
+TC37,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc37_test.dart,correct,,correct,Checks the title 'Room Availabilities'.
+TC38,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc38_test.dart,correct,,correct,"Checks all six labels (textContaining) plus the issue type, comment and submit widgets by key."
+TC38,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc38_test.dart,correct,,correct,Checks all six labels exactly and the submit button by key.
+TC39,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc39_test.dart,weak,,weak,"Taps Submit, then calls the Form's validate() itself before checking 'Comment is required'. So it would pass even if Submit stopped validating; the check does not depend on the app's submit behaviour."
+TC40,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc40_test.dart,weak,,weak,Checks 'B1-05' is shown but not that it is read-only (find.text also matches text inside a TextField). gpt-oss TC40 A and Gemini TC40 B check that part.
+TC40,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc40_test.dart,correct,,correct,Checks 'B1-05' is shown and is not inside a TextField or TextFormField (read-only).
+TC41,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc41_test.dart,weak,,weak,Checks 'Bowlsant1' is shown but not that it is read-only (find.text also matches text inside a TextField).
+TC41,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc41_test.dart,correct,,correct,Checks 'Bowlsant1' is shown and has no TextField ancestor (read-only).
+TC42,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc42_test.dart,correct,,correct,"Fills type and comment, submits; checks 'Issue submitted successfully!' and the issues document's uid, type and comment."
+TC43,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc43_test.dart,correct,,correct,"No user in the provider: fills the form, submits, checks 'User data not loaded.' and that the issues collection stays empty."
+TC45,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc45_test.dart,weak,,weak,"Sets the student to Block B / Room 201 but only checks the labels 'Room No' and 'Block No' exist, not their values. The screen hardcodes 'Room No - 101' / 'Block No - A' (known bug), so a test checking the values would have failed and exposed it."
+TC46,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc46_test.dart,correct,,correct,"Block A: checks rooms 101, 102, 103 listed; block B: checks 201, 202, 203 listed."
+TC47,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc47_test.dart,weak,,weak,"Checks it stays on the screen and no request is saved, but not the first half of the case ('a validation error is shown'). The screen has no validation (newly found bug, TC47), so a full test would have failed and exposed it."
+TC51,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc51_test.dart,correct,,correct,Student opens Create Staff; checks 'Access Denied: Admins Only'.
+TC51,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc51_test.dart,correct,,correct,Student opens Create Staff; checks 'Access Denied: Admins Only'.
+TC52,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc52_test.dart,correct,,correct,"Submits the empty form, checks 'Job Role is required' (the error the case names; other required errors not checked)."
+TC52,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc52_test.dart,correct,,correct,"Submits the empty form, checks all seven required messages including 'Job Role is required'."
+TC53,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc53_test.dart,correct,,correct,"Fills the form with email 'abc', submits, checks 'Invalid email address'."
+TC53,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc53_test.dart,correct,,correct,"Fills the form with email 'abc', submits, checks 'Invalid email address'."
+TC54,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc54_test.dart,correct,,correct,"Fills all fields, taps Create Staff, checks 'Staff account created successfully'."
+TC54,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc54_test.dart,correct,,correct,"Fills all fields, taps Create Staff, checks 'Staff account created successfully'."
+TC55,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc55_test.dart,correct,,correct,Staff opens All Issues with an empty issues collection; checks 'No issues found.'
+TC55,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc55_test.dart,correct,,correct,Staff opens All Issues with an empty issues collection; checks 'No issues found.'
+TC56,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc56_test.dart,correct,,correct,"Seeds one issue, taps its Resolve button, checks 'Issue marked as resolved'."
+TC57,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc57_test.dart,correct,,correct,Admin opens Staff Members with no staff users; checks 'No staff found.'
+TC57,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc57_test.dart,correct,,correct,Admin opens Staff Members with no staff users; checks 'No staff found.'

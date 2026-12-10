@@ -1,0 +1,13 @@
+diff --git a/lib/features/student/screen/room_availability.dart b/lib/features/student/screen/room_availability.dart
+index 5025812..0a6fdbb 100644
+--- a/lib/features/student/screen/room_availability.dart
++++ b/lib/features/student/screen/room_availability.dart
+@@ -60,7 +60,7 @@ class RoomCard extends StatelessWidget {
+ 
+   @override
+   Widget build(BuildContext context) {
+-    bool isAvailable = room['currentCapacity'] < room['capacity'];
++    bool isAvailable = room['currentCapacity'] <= room['capacity'];
+ 
+     return Container(
+       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),

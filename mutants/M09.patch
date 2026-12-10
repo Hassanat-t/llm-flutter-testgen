@@ -1,0 +1,13 @@
+diff --git a/lib/features/admin/screen/create_staff.dart b/lib/features/admin/screen/create_staff.dart
+index 55e52ec..757cee0 100644
+--- a/lib/features/admin/screen/create_staff.dart
++++ b/lib/features/admin/screen/create_staff.dart
+@@ -103,7 +103,7 @@ class _CreateStaffState extends State<CreateStaff> {
+     final user = Provider.of<UserProvider>(context).user;
+     // Restrict access if not admin
+     // inner layered security
+-    if (user == null || user.role != 'admin') {
++    if (user == null) {
+       return const Scaffold(
+         body: Center(
+           child: Text(

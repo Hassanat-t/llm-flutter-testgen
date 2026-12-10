@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 346" width="780" height="346" role="img" aria-labelledby="t1 d1">
+<title id="t1">Outcome of 60 generated tests per model and prompt</title>
+<desc id="d1">Stacked bars. Gemini 3.5 Flash prompt A: 23 correct, 6 weakwrong, 27 failed, 4 compile_error; Gemini 3.5 Flash prompt B: 45 correct, 7 weakwrong, 8 failed, 0 compile_error; gpt-oss-120b prompt A: 11 correct, 0 weakwrong, 21 failed, 28 compile_error; gpt-oss-120b prompt B: 12 correct, 2 weakwrong, 16 failed, 30 compile_error</desc>
+<style>
+  .surface { fill: #ffffff; } .ink { fill: #191919; } .ink2 { fill: #666666; }
+  .axis { stroke: #c2c2c2; } .grid { stroke: #e7e7e7; }
+  .s1 { fill: #257de0; } .s2 { fill: #f47230; } .s3 { fill: #00b894; } .s4 { fill: #f2a600; }
+  .on { fill: #ffffff; } .on4 { fill: #0b0b0b; }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; } .ink { fill: #efefef; } .ink2 { fill: #9c9c9c; }
+    .axis { stroke: #474747; } .grid { stroke: #303030; }
+    .s1 { fill: #338ced; } .s2 { fill: #e76624; } .s3 { fill: #00a888; } .s4 { fill: #d28e05; }
+  }
+</style>
+<rect class="surface" width="780" height="346"/>
+<text x="20" y="28" class="ink" font-size="16" text-anchor="start" font-weight="600">What happened to the 60 generated tests</text>
+<text x="20" y="48" class="ink2" font-size="12" text-anchor="start" font-weight="normal">Each bar is 60 tests (one per test case). Numbers are counts.</text>
+<rect x="20" y="62" width="12" height="12" rx="2" class="s1"/>
+<text x="38" y="72" class="ink2" font-size="12" text-anchor="start" font-weight="normal">Passed, labelled correct</text>
+<rect x="218.39999999999998" y="62" width="12" height="12" rx="2" class="s2"/>
+<text x="236.39999999999998" y="72" class="ink2" font-size="12" text-anchor="start" font-weight="normal">Passed, labelled weak or wrong</text>
+<rect x="456.4" y="62" width="12" height="12" rx="2" class="s3"/>
+<text x="474.4" y="72" class="ink2" font-size="12" text-anchor="start" font-weight="normal">Ran but failed</text>
+<rect x="588.8" y="62" width="12" height="12" rx="2" class="s4"/>
+<text x="606.8" y="72" class="ink2" font-size="12" text-anchor="start" font-weight="normal">Did not compile</text>
+<line x1="170.0" y1="86" x2="170.0" y2="296" class="grid" stroke-width="1"/>
+<text x="170.0" y="312" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">0</text>
+<line x1="310.0" y1="86" x2="310.0" y2="296" class="grid" stroke-width="1"/>
+<text x="310.0" y="312" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">15</text>
+<line x1="450.0" y1="86" x2="450.0" y2="296" class="grid" stroke-width="1"/>
+<text x="450.0" y="312" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">30</text>
+<line x1="590.0" y1="86" x2="590.0" y2="296" class="grid" stroke-width="1"/>
+<text x="590.0" y="312" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">45</text>
+<line x1="730.0" y1="86" x2="730.0" y2="296" class="grid" stroke-width="1"/>
+<text x="730.0" y="312" class="ink2" font-size="11" text-anchor="middle" font-weight="normal">60</text>
+<text x="158" y="104.0" class="ink" font-size="13" text-anchor="end" font-weight="600">Gemini 3.5 Flash</text><text x="158" y="120.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">A: test case only</text>
+<rect x="170.0" y="92" width="212.7" height="30" rx="3" class="s1"><title>Gemini 3.5 Flash A: 23 passed, labelled correct</title></rect>
+<text x="276.3" y="111.5" class="on" font-size="12" text-anchor="middle" font-weight="600">23</text>
+<rect x="384.7" y="92" width="54.0" height="30" rx="3" class="s2"><title>Gemini 3.5 Flash A: 6 passed, labelled weak or wrong</title></rect>
+<text x="411.7" y="111.5" class="on" font-size="12" text-anchor="middle" font-weight="600">6</text>
+<rect x="440.7" y="92" width="250.0" height="30" rx="3" class="s3"><title>Gemini 3.5 Flash A: 27 ran but failed</title></rect>
+<text x="565.7" y="111.5" class="on" font-size="12" text-anchor="middle" font-weight="600">27</text>
+<rect x="692.7" y="92" width="35.3" height="30" rx="3" class="s4"><title>Gemini 3.5 Flash A: 4 did not compile</title></rect>
+<text x="710.3" y="111.5" class="on4" font-size="12" text-anchor="middle" font-weight="600">4</text>
+<text x="158" y="160.0" class="ink" font-size="13" text-anchor="end" font-weight="600">Gemini 3.5 Flash</text><text x="158" y="176.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">B: + source code</text>
+<rect x="170.0" y="148" width="418.0" height="30" rx="3" class="s1"><title>Gemini 3.5 Flash B: 45 passed, labelled correct</title></rect>
+<text x="379.0" y="167.5" class="on" font-size="12" text-anchor="middle" font-weight="600">45</text>
+<rect x="590.0" y="148" width="63.3" height="30" rx="3" class="s2"><title>Gemini 3.5 Flash B: 7 passed, labelled weak or wrong</title></rect>
+<text x="621.7" y="167.5" class="on" font-size="12" text-anchor="middle" font-weight="600">7</text>
+<rect x="655.3" y="148" width="72.7" height="30" rx="3" class="s3"><title>Gemini 3.5 Flash B: 8 ran but failed</title></rect>
+<text x="691.7" y="167.5" class="on" font-size="12" text-anchor="middle" font-weight="600">8</text>
+<text x="158" y="216.0" class="ink" font-size="13" text-anchor="end" font-weight="600">gpt-oss-120b</text><text x="158" y="232.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">A: test case only</text>
+<rect x="170.0" y="204" width="100.7" height="30" rx="3" class="s1"><title>gpt-oss-120b A: 11 passed, labelled correct</title></rect>
+<text x="220.3" y="223.5" class="on" font-size="12" text-anchor="middle" font-weight="600">11</text>
+<rect x="272.7" y="204" width="194.0" height="30" rx="3" class="s3"><title>gpt-oss-120b A: 21 ran but failed</title></rect>
+<text x="369.7" y="223.5" class="on" font-size="12" text-anchor="middle" font-weight="600">21</text>
+<rect x="468.7" y="204" width="259.3" height="30" rx="3" class="s4"><title>gpt-oss-120b A: 28 did not compile</title></rect>
+<text x="598.3" y="223.5" class="on4" font-size="12" text-anchor="middle" font-weight="600">28</text>
+<text x="158" y="272.0" class="ink" font-size="13" text-anchor="end" font-weight="600">gpt-oss-120b</text><text x="158" y="288.0" class="ink2" font-size="11" text-anchor="end" font-weight="normal">B: + source code</text>
+<rect x="170.0" y="260" width="110.0" height="30" rx="3" class="s1"><title>gpt-oss-120b B: 12 passed, labelled correct</title></rect>
+<text x="225.0" y="279.5" class="on" font-size="12" text-anchor="middle" font-weight="600">12</text>
+<rect x="282.0" y="260" width="16.7" height="30" rx="3" class="s2"><title>gpt-oss-120b B: 2 passed, labelled weak or wrong</title></rect>
+<rect x="300.7" y="260" width="147.3" height="30" rx="3" class="s3"><title>gpt-oss-120b B: 16 ran but failed</title></rect>
+<text x="374.3" y="279.5" class="on" font-size="12" text-anchor="middle" font-weight="600">16</text>
+<rect x="450.0" y="260" width="278.0" height="30" rx="3" class="s4"><title>gpt-oss-120b B: 30 did not compile</title></rect>
+<text x="589.0" y="279.5" class="on4" font-size="12" text-anchor="middle" font-weight="600">30</text>
+</svg>

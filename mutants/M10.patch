@@ -1,0 +1,13 @@
+diff --git a/lib/features/admin/screen/create_staff.dart b/lib/features/admin/screen/create_staff.dart
+index 55e52ec..1f58dcf 100644
+--- a/lib/features/admin/screen/create_staff.dart
++++ b/lib/features/admin/screen/create_staff.dart
+@@ -194,7 +194,7 @@ class _CreateStaffState extends State<CreateStaff> {
+                   validator: (value) {
+                     if (value!.isEmpty) {
+                       return 'Email is required';
+-                    } else if (!emailRegex.hasMatch(value)) {
++                    } else if (false) {
+                       return 'Invalid email address';
+                     }
+                     return null;

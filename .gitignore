@@ -10,3 +10,5 @@ docs/HANDOFF.md
 # Pipeline scratch output
 results/dry_run/
 results/full_run.log
+results/gemini_daily.log
+results/**/*.log

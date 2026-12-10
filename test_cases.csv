@@ -38,8 +38,8 @@ TC36,Room Availability,Student,Room 102 has capacity 3 and current capacity 3,Op
 TC37,Room Availability,Student,Student is logged in,Open Room Availability,"App bar title is ""Room Availabilities""",display
 TC38,Raise Issue,Student,Student is logged in,Open Raise Issue,"Fields Room Number, Block Number, Your Email ID, Phone Number, ""Issue you are facing?"", Comment and a Submit button are shown",display
 TC39,Raise Issue,Student,Student is logged in,"Fill all fields except Comment, tap Submit","""Comment is required"" is shown",validation
-TC40,Raise Issue,Student,Student is logged in,"Clear Room Number, fill the rest, tap Submit","""Room Number is required"" is shown",validation
-TC41,Raise Issue,Student,Student is logged in,"Clear Block Number, fill the rest, tap Submit","""Block is required"" is shown",validation
+TC40,Raise Issue,Student,Student with room B1-05 is logged in,Open Raise Issue,"Room Number shows the student's own room ""B1-05"" as read-only text (it is not an editable field)",display
+TC41,Raise Issue,Student,Student with block Bowlsant1 is logged in,Open Raise Issue,"Block Number shows the student's own block ""Bowlsant1"" as read-only text (it is not an editable field)",display
 TC42,Raise Issue,Student,Student is logged in,"Fill all fields with valid data, tap Submit","""Issue submitted successfully!"" is shown and a document is added to the issues collection",data
 TC43,Raise Issue,Student,User data has not loaded into the provider,"Fill all fields, tap Submit","""User data not loaded."" is shown and no issue is submitted",error-handling
 TC44,Raise Issue,Student,Firestore write fails,"Fill all fields, tap Submit","""Failed to submit issue."" is shown",error-handling

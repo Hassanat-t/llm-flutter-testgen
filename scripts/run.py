@@ -121,6 +121,10 @@ def build_prompt(case: dict, variant: str, cfg: dict) -> str:
 
 # ----------------------------------------------------------------------------- model call
 
+class DailyQuotaExhausted(RuntimeError):
+    """The provider's per-day limit is reached: skip this model for the rest of the run."""
+
+
 def call_model(model: dict, prompt: str, timeout: int = 300) -> dict:
     """POST to an OpenAI-compatible /chat/completions endpoint. Retries on 429/5xx."""
     api_key = os.environ.get(model.get("api_key_env", ""), "")
@@ -152,7 +156,11 @@ def call_model(model: dict, prompt: str, timeout: int = 300) -> dict:
                 "completion_tokens": usage.get("completion_tokens", ""),
             }
         except urllib.error.HTTPError as e:
-            detail = e.read().decode(errors="replace")[:300]
+            full = e.read().decode(errors="replace")
+            detail = full[:300]
+            # A daily quota will not recover by retrying (Gemini free tier: about 20 requests/day).
+            if e.code == 429 and re.search(r"per ?day", full, flags=re.I):
+                raise DailyQuotaExhausted(f"daily quota used up for {model['name']}") from e
             if e.code in (429, 500, 502, 503, 504) and attempt < 4:
                 wait = 2 ** attempt * 5
                 print(f"    HTTP {e.code}, retrying in {wait}s ...")
@@ -220,15 +228,28 @@ def run_flutter_test(app_dir: Path, test_file: Path, timeout: int) -> dict:
 
     rel = test_file.relative_to(app_dir).as_posix()
     start = time.time()
+    proc = subprocess.Popen(
+        [flutter, "test", rel, "--reporter", "json"],
+        cwd=app_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        encoding="utf-8", errors="replace",
+    )
     try:
-        proc = subprocess.run(
-            [flutter, "test", rel, "--reporter", "json"],
-            cwd=app_dir, capture_output=True, text=True, timeout=timeout,
-            encoding="utf-8", errors="replace",
-        )
+        stdout, stderr = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
+        # On Windows, killing flutter.bat leaves the dart process holding the pipes, so
+        # subprocess.run(timeout=...) never returned. Kill the whole process tree instead.
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)],
+                           capture_output=True)
+        else:
+            proc.kill()
+        try:
+            proc.communicate(timeout=30)
+        except subprocess.TimeoutExpired:
+            pass
         return {"outcome": "timeout", "tests_found": 0, "tests_passed": 0,
                 "first_error": f"no result after {timeout}s", "run_seconds": timeout}
+    proc = subprocess.CompletedProcess(proc.args, proc.returncode, stdout, stderr)
     seconds = round(time.time() - start, 1)
 
     tests, passed, errors, prints, hidden_ids = 0, 0, [], [], set()
@@ -255,6 +276,9 @@ def run_flutter_test(app_dir: Path, test_file: Path, timeout: int) -> dict:
     stderr = proc.stderr.strip()
     first_error = (exception or next((e for e in errors if e), "")
                    or (stderr if proc.returncode else ""))
+    # Drop the long absolute path prefix so the 300 characters hold the actual error.
+    first_error = re.sub(r"Compilation failed for testPath=\S+?\.dart:\s*", "", first_error)
+    first_error = first_error.replace(app_dir.as_posix() + "/", "").replace(str(app_dir) + "\\", "")
     first_error = " ".join(first_error.split())[:300]
 
     if tests == 0:
@@ -317,6 +341,8 @@ def main() -> None:
                     help="no API calls: re-run flutter test on already generated tests and update "
                          "their rows (use after a harness fix; respects --only/--models/--variants)")
     args = ap.parse_args()
+    # Show progress line by line even when output is redirected to a log file.
+    sys.stdout.reconfigure(line_buffering=True)
 
     load_env(ROOT / ".env")
     cfg = load_config(Path(args.config))
@@ -360,6 +386,7 @@ def main() -> None:
           f"{' (dry run)' if args.dry_run else ''}\n")
 
     n = 0
+    exhausted = set()  # models whose daily quota ran out during this run
     for case in cases:
         for model in models:
             for variant in variants:
@@ -369,11 +396,17 @@ def main() -> None:
                 if key in already:
                     print(f"{tag}: already done, skipping")
                     continue
+                if model["name"] in exhausted:
+                    continue  # daily quota used up; a later run picks these up
 
                 prompt = build_prompt(case, variant, cfg)
                 t0 = time.time()
                 try:
                     reply = fake_model(case, cfg) if args.dry_run else call_model(model, prompt)
+                except DailyQuotaExhausted as e:
+                    print(f"{tag}: {e}; skipping its remaining runs today (re-run tomorrow)")
+                    exhausted.add(model["name"])
+                    continue
                 except RuntimeError as e:
                     print(f"{tag}: model error: {e}")
                     continue  # not recorded, so a re-run retries it

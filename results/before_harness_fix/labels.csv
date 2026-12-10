@@ -1,0 +1,104 @@
+case_id,model,variant,test_file,label,note,proposed_label,proposed_reason
+TC01,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc01_test.dart,,,,
+TC01,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc01_test.dart,correct,"Accepts the app's typo 'Passwordid required'; the case does not specify wording, so labelled against the case as written. Example of the model copying a bug from the source.",correct,"Checks both errors after tapping Login with empty fields. Asserts the app's real password message 'Passwordid required' (typo). The case only says 'a password-required error', so this matches it; note it would not flag the typo."
+TC02,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc02_test.dart,,,,
+TC02,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc02_test.dart,wrong,,wrong,"Case expects 'Password is required'; the test asserts the buggy text 'Passwordid required' copied from the source, so it encodes the known bug as correct behaviour."
+TC03,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc03_test.dart,,,,
+TC03,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc03_test.dart,,,,
+TC04,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc04_test.dart,,,,
+TC05,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc05_test.dart,,,,
+TC05,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc05_test.dart,,,,
+TC06,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc06_test.dart,,,,
+TC06,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc06_test.dart,,,,
+TC06,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc06_test.dart,correct,,correct,"Signs in with a mock auth user that has no users document, checks 'User record not found in Firestore' and that the Login button is still shown (stays on Login)."
+TC07,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc07_test.dart,,,,
+TC07,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc07_test.dart,,,,
+TC07,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc07_test.dart,correct,,correct,"Checks the title text and the email, password and login widgets by key."
+TC07,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc07_test.dart,correct,,correct,"Same checks as TC07 A: title, both fields and the Login button."
+TC08,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc08_test.dart,,,,
+TC08,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc08_test.dart,,,,
+TC09,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc09_test.dart,,,,
+TC09,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc09_test.dart,,,,
+TC09,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc09_test.dart,correct,,correct,Taps the Register link and checks 'Register your account' appears.
+TC09,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc09_test.dart,correct,,correct,"Taps Register, checks RegisterScreen is shown and 'Register your account' is visible."
+TC10,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc10_test.dart,,,,
+TC10,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc10_test.dart,,,,
+TC10,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc10_test.dart,correct,,correct,Checks the title and all six text fields plus the block and room selectors by key.
+TC10,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc10_test.dart,correct,,correct,"Same as TC10 A (title, six fields, block and room selectors)."
+TC13,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc13_test.dart,correct,,correct,"Fills every field except First Name, selects block and room, taps Register, checks 'First Name is required'."
+TC14,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc14_test.dart,correct,,correct,"Fills every field except Last Name, selects Bowlsant1/B1-05, taps Register, checks 'Last Name is required'."
+TC15,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc15_test.dart,correct,,correct,"Fills every field except Email, selects block and room, taps Register, checks 'Email is required'."
+TC15,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc15_test.dart,correct,,correct,"Same steps as TC15 A, checks 'Email is required'."
+TC13,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc13_test.dart,,,,
+TC18,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc18_test.dart,correct,,correct,"Fills all text fields without block/room, taps Register, checks 'Please select both block and room'."
+TC22,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc22_test.dart,correct,,correct,"Full registration: checks 'Registration successful!', HomeScreen shown, and the users document with all field values."
+TC26,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc26_test.dart,correct,,correct,Student taps All Issues; checks 'You do not have access to this feature' and that the Dashboard is still shown.
+TC37,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc37_test.dart,correct,,correct,Opens Room Availability as a student and checks the title 'Room Availabilities'.
+TC40,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc40_test.dart,correct,,correct,Checks 'B1-05' is shown and is not inside a TextFormField (read-only).
+TC43,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc43_test.dart,correct,,correct,"No user in the provider: fills the form, submits, checks 'User data not loaded.' and that the issues collection stays empty."
+TC55,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc55_test.dart,correct,,correct,Staff opens All Issues with an empty issues collection; checks 'No issues found.'
+TC56,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc56_test.dart,correct,,correct,"Seeds one issue, checks it is listed, taps Resolve, checks 'Issue marked as resolved'."
+TC57,gpt-oss-120b,A,generated/gpt_oss_120b/A/tc57_test.dart,correct,,correct,Admin opens Staff Members with no staff users; checks 'No staff found.'
+TC57,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc57_test.dart,correct,,correct,"Same as TC57 A, seeding the admin manually; checks 'No staff found.'"
+TC59,gpt-oss-120b,B,generated/gpt_oss_120b/B/tc59_test.dart,wrong,,wrong,"Does not test the app's screen: the test defines its own copy (TestRoomChangeRequestScreen) that always returns an empty list, then checks that copy. It would pass even if the real screen were broken."
+TC11,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc11_test.dart,,,,
+TC12,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc12_test.dart,,,,
+TC12,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc12_test.dart,,,,
+TC13,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc13_test.dart,,,,
+TC14,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc14_test.dart,,,,
+TC14,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc14_test.dart,,,,
+TC15,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc15_test.dart,,,,
+TC16,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc16_test.dart,,,,
+TC16,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc16_test.dart,,,,
+TC17,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc17_test.dart,,,,
+TC17,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc17_test.dart,,,,
+TC18,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc18_test.dart,,,,
+TC18,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc18_test.dart,,,,
+TC19,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc19_test.dart,,,,
+TC20,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc20_test.dart,,,,
+TC20,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc20_test.dart,,,,
+TC21,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc21_test.dart,,,,
+TC21,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc21_test.dart,,,,
+TC22,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc22_test.dart,,,,
+TC22,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc22_test.dart,,,,
+TC23,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc23_test.dart,,,,
+TC23,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc23_test.dart,,,,
+TC24,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc24_test.dart,,,,
+TC25,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc25_test.dart,,,,
+TC26,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc26_test.dart,,,,
+TC27,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc27_test.dart,,,,
+TC28,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc28_test.dart,,,,
+TC29,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc29_test.dart,,,,
+TC30,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc30_test.dart,,,,
+TC31,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc31_test.dart,,,,
+TC33,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc33_test.dart,,,,
+TC34,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc34_test.dart,,,,
+TC35,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc35_test.dart,,,,
+TC35,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc35_test.dart,,,,
+TC36,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc36_test.dart,,,,
+TC36,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc36_test.dart,,,,
+TC37,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc37_test.dart,,,,
+TC37,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc37_test.dart,,,,
+TC38,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc38_test.dart,,,,
+TC38,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc38_test.dart,,,,
+TC39,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc39_test.dart,,,,
+TC40,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc40_test.dart,,,,
+TC40,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc40_test.dart,,,,
+TC41,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc41_test.dart,,,,
+TC41,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc41_test.dart,,,,
+TC42,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc42_test.dart,,,,
+TC43,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc43_test.dart,,,,
+TC45,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc45_test.dart,,,,
+TC46,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc46_test.dart,,,,
+TC47,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc47_test.dart,,,,
+TC51,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc51_test.dart,,,,
+TC51,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc51_test.dart,,,,
+TC52,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc52_test.dart,,,,
+TC52,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc52_test.dart,,,,
+TC53,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc53_test.dart,,,,
+TC53,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc53_test.dart,,,,
+TC55,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc55_test.dart,,,,
+TC55,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc55_test.dart,,,,
+TC56,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc56_test.dart,,,,
+TC57,gemini-3.5-flash,A,generated/gemini_3_5_flash/A/tc57_test.dart,,,,
+TC57,gemini-3.5-flash,B,generated/gemini_3_5_flash/B/tc57_test.dart,,,,

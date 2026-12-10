@@ -1,0 +1,13 @@
+diff --git a/lib/features/auth/screens/login_screen.dart b/lib/features/auth/screens/login_screen.dart
+index 59d9d95..2947159 100644
+--- a/lib/features/auth/screens/login_screen.dart
++++ b/lib/features/auth/screens/login_screen.dart
+@@ -171,7 +171,7 @@ class _LoginScreenState extends State<LoginScreen> {
+                   CustomTextField(
+                     key: const Key('login_password'),
+                     controller: password,
+-                    obscureText: _obscurePassword,
++                    obscureText: false,
+                     enabledBorder: OutlineInputBorder(
+                       borderSide: BorderSide(color: Color(0xffd1d8ff)),
+                       borderRadius: BorderRadius.circular(14),

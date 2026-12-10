@@ -1,0 +1,13 @@
+diff --git a/lib/features/auth/screens/login_screen.dart b/lib/features/auth/screens/login_screen.dart
+index 59d9d95..b4e290f 100644
+--- a/lib/features/auth/screens/login_screen.dart
++++ b/lib/features/auth/screens/login_screen.dart
+@@ -156,7 +156,7 @@ class _LoginScreenState extends State<LoginScreen> {
+                     ),
+                     inputHint: "Enter your Email ",
+                     validator: (value) {
+-                      if (value!.isEmpty) {
++                      if (false) {
+                         return "Email is required";
+                       }
+                       return null;

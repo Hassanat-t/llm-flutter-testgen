@@ -1,0 +1,13 @@
+diff --git a/lib/features/auth/screens/login_screen.dart b/lib/features/auth/screens/login_screen.dart
+index 59d9d95..b7dc91d 100644
+--- a/lib/features/auth/screens/login_screen.dart
++++ b/lib/features/auth/screens/login_screen.dart
+@@ -60,7 +60,7 @@ class _LoginScreenState extends State<LoginScreen> {
+               .doc(user.uid.trim())
+               .get();
+ 
+-          if (userDoc.exists) {
++          if (!userDoc.exists) {
+             String role = userDoc.get('role');
+ 
+             // Get the data

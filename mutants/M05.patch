@@ -1,0 +1,13 @@
+diff --git a/lib/features/auth/screens/register_screen.dart b/lib/features/auth/screens/register_screen.dart
+index 6951202..8a3d743 100644
+--- a/lib/features/auth/screens/register_screen.dart
++++ b/lib/features/auth/screens/register_screen.dart
+@@ -72,7 +72,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
+ 
+   Future<void> _registerUser() async {
+     if (_formKey.currentState!.validate()) {
+-      if (selectedBlock == null || selectedRoom == null) {
++      if (false) {
+         ScaffoldMessenger.of(context).showSnackBar(
+           SnackBar(content: Text("Please select both block and room")),
+         );

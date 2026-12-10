@@ -1,0 +1,13 @@
+diff --git a/lib/features/auth/screens/register_screen.dart b/lib/features/auth/screens/register_screen.dart
+index 6951202..e002d1e 100644
+--- a/lib/features/auth/screens/register_screen.dart
++++ b/lib/features/auth/screens/register_screen.dart
+@@ -45,7 +45,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
+ 
+   // Utility method to generate rooms options
+   List<String> _generateRooms(int count, String prefix) {
+-    return List.generate(count, (i) => '$prefix${(i + 1).toString().padLeft(2, '0')}');
++    return List.generate(count - 1, (i) => '$prefix${(i + 1).toString().padLeft(2, '0')}');
+   }
+ 
+   List<String> get roomOptions {

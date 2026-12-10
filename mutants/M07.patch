@@ -1,0 +1,13 @@
+diff --git a/lib/features/home/home_screen.dart b/lib/features/home/home_screen.dart
+index 9d914ae..da99629 100644
+--- a/lib/features/home/home_screen.dart
++++ b/lib/features/home/home_screen.dart
+@@ -242,7 +242,7 @@ class _HomeScreenState extends State<HomeScreen> {
+                           image: AppConstants.allIssues,
+                           onTap: () {
+                             _handleRestrictedAccess(
+-                                allowedRoles: ['admin', 'staff'],
++                                allowedRoles: ['admin', 'staff', 'student'],
+                                 onAccessGranted: (){
+                                   Navigator.push(
+                                     context,

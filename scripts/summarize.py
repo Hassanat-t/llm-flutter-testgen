@@ -37,7 +37,9 @@ def load_labels() -> dict:
 
 def write_labels(rows: list, existing: dict) -> None:
     LABELS.parent.mkdir(parents=True, exist_ok=True)
-    fields = ["case_id", "model", "variant", "test_file", "label", "note"]
+    # "label" is the author's decision; "proposed_*" are suggestions made while reviewing.
+    fields = ["case_id", "model", "variant", "test_file", "label", "note",
+              "proposed_label", "proposed_reason"]
     with LABELS.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
@@ -48,7 +50,9 @@ def write_labels(rows: list, existing: dict) -> None:
             old = existing.get(key, {})
             w.writerow({"case_id": r["case_id"], "model": r["model"], "variant": r["variant"],
                         "test_file": r["test_file"], "label": old.get("label", ""),
-                        "note": old.get("note", "")})
+                        "note": old.get("note", ""),
+                        "proposed_label": old.get("proposed_label", ""),
+                        "proposed_reason": old.get("proposed_reason", "")})
 
 
 def print_table(title: str, header: list, rows: list) -> None:

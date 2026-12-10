@@ -3,6 +3,24 @@ How tests are set up in this project (the same for every test case):
 - Generated tests are saved in test/generated/<model>/<variant>/. Import the shared helper with:
   import '../../../helpers/pump_app.dart';
   and screens with package imports, e.g. import 'package:newhms/features/auth/screens/login_screen.dart';
+- Screens (every constructor is const with no required arguments, e.g. const HomeScreen()):
+  Login: LoginScreen, package:newhms/features/auth/screens/login_screen.dart
+  Register: RegisterScreen, package:newhms/features/auth/screens/register_screen.dart
+  Dashboard: HomeScreen, package:newhms/features/home/home_screen.dart
+  Room Availability: RoomAvailabilityScreen, package:newhms/features/student/screen/room_availability.dart
+  Raise Issue: RaiseIssueScreen, package:newhms/features/student/screen/raise_issue_screen.dart
+  Change Room: ChangeRoomScreen, package:newhms/features/student/screen/change_room_screen.dart
+  Profile: ProfileScreen, package:newhms/features/student/screen/profile_screen.dart
+  Create Staff: CreateStaff, package:newhms/features/admin/screen/create_staff.dart
+  All Issues: IssueScreen, package:newhms/features/admin/screen/issue_details_screen.dart
+  Staff Members: StaffInfoScreen, package:newhms/features/admin/screen/staff_display_screen.dart
+  Room Change Requests: RoomChangeRequestScreen, package:newhms/features/admin/screen/room_change_request_screen.dart
+- Packages: the app's own dependencies (e.g. firebase_auth, cloud_firestore, provider) plus these test
+  packages; no other test or mocking packages (e.g. mockito, mocktail) are installed. flutter_test, and for fakes
+  import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';  (FakeFirebaseFirestore)
+  import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';     (MockFirebaseAuth)
+  import 'package:mock_exceptions/mock_exceptions.dart';             (whenCalling)
+  pump_app.dart does not re-export these, so import the ones you use.
 - Show a screen with: final env = await pumpApp(tester, const LoginScreen(), user: testStudent);
   pumpApp wraps the screen in MaterialApp, ScreenUtilInit (375 x 825) and a UserProvider holding `user`,
   and makes the whole app use fake Firebase. It returns env.auth (MockFirebaseAuth),
